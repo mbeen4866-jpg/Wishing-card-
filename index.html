@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Eti!</title>
+    <style>
+        /* Global & Reset Styles */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #0f0c1b;
+            color: #fff;
+        }
+
+        /* Full Screen Slider Container */
+        .slider-container {
+            display: flex;
+            width: 500vw; /* 5 pages width */
+            height: 100vh;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        /* Individual Page Styling */
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Page Backgrounds with Premium Gradients */
+        #page1 { background: linear-gradient(135deg, #fbc531 0%, #a8edea 100%); }
+        #page2 { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); }
+        #page3 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        #page4 { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        #page5 { background: linear-gradient(135deg, #8a2387 0%, #e94057 50%, #f27121 100%); }
+
+        /* Glassmorphism Card Design */
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 50px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: fadeInScale 1s ease-out forwards;
+            z-index: 5;
+        }
+
+        /* Typography & Animations */
+        h1 {
+            font-size: 3.5rem;
+            margin-top: 0;
+            color: #ffffff;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .highlight {
+            color: #fff;
+            background: linear-gradient(120deg, #ff007f 0%, #ff5e62 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #f1f2f6;
+            font-weight: 500;
+        }
+
+        /* Navigation Buttons */
+        .btn-container {
+            margin-top: 30px;
+        }
+
+        .btn {
+            background: #ffffff;
+            color: #333;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: #ff477e;
+            color: #fff;
+        }
+
+        /* Decorative Elements (Hearts & Floating Shapes) */
+        .floating-element {
+            position: absolute;
+            bottom: -100px;
+            opacity: 0.7;
+            animation: floatUp 7s linear infinite;
+            z-index: 1;
+        }
+
+        /* Animations Keyframes */
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; bottom: -100px; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Special text glow for the last page */
+        .glow-text {
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+        @keyframes textGlow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #ff477e; }
+            to { text-shadow: 0 0 20px #fff, 0 0 40px #ff0055; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container" id="slider">
+
+        <div class="page" id="page1">
+            <div class="card">
+                <h1>Hey <span class="highlight">Eti</span>! ✨</h1>
+                <p>Ajker din-ti khub beshi special, karon ajke prithivite khub mishti r osadharon ekjon bmanush eshechilo. Tomar jonno chotto ekta surprise ache... dekhbe?</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="nextPage(1)">Haa Dekhbo! ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page2">
+            <div class="card">
+                <h1>You Are <span class="highlight">Special</span> 🌸</h1>
+                <p>Tomar ei bishal boro mon, tomar gachgachali ar shundor jinisguler proti bhalobasha—shobkichu miliye tumi asholei onno shobar cheye alada ar adwitiya. Tumi jekhanei thako, bhalobasha chariye dao.</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="nextPage(2)">Tarpor? ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page3">
+            <div class="card">
+                <h1>My Only <span class="highlight">Wish</span> 🌟</h1>
+                <p>Jiboner shob utthan-potone tumi jeno jite thako. Tomar chotto chotto shopno gulo jeno purno hoy, ar tomar mukher ei bhalobashamoy hashiti jeno konodin o nibe na jay!</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="nextPage(3)">Aro Kichu? ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page4">
+            <div class="card">
+                <h1 class="glow-text">🎉 Happy Birthday 🎉</h1>
+                <p style="font-size: 2.5rem; font-weight: bold; margin: 10px 0;">ETI</p>
+                <p>Subho Jonmodin! May this year bring endless aesthetics, peace, and beautiful moments into your life. 🎂🎈</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="nextPage(4)">Last Page ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page5">
+            <div class="card">
+                <h1>Keep <span class="highlight">Shining</span> 💫</h1>
+                <p>Nijere harate dio na kono bhire... tumi jemon, thik temonvabei shobcheye shundor. Shobshomoy nijer moton kore bhalo thako, druti chorao! Have an amazing day ahead!</p>
+                <div class="btn-container">
+                    <button class="btn" onclick="nextPage(0)">First Page-e Fero ↺</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Page Navigation Logic
+        function nextPage(pageIndex) {
+            const slider = document.getElementById('slider');
+            // Move slider horizontally based on index (0 to 4)
+            slider.style.transform = `translateX(-${pageIndex * 100}vw)`;
+        }
+
+        // Automatic Premium Background Floating Animation (Hearts, Stars, Balloons)
+        const shapes = ['❤️', '✨', '🎈', '🌸', '⭐'];
+        
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            
+            // Randomly choose shape and styles
+            const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+            const randomLeft = Math.random() * 100; 
+            const randomSize = Math.random() * (40 - 20) + 20; 
+            const randomDelay = Math.random() * 3; 
+            const randomDuration = Math.random() * (9 - 5) + 5; 
+
+            element.innerText = randomShape;
+            element.style.fontSize = randomSize + 'px';
+            element.style.left = randomLeft + 'vw';
+            element.style.animationDelay = randomDelay + 's';
+            element.style.animationDuration = randomDuration + 's';
+
+            // Append to the correct active page/body
+            document.body.appendChild(element);
+
+            // Clean up to prevent code lag
+            setTimeout(() => {
+                element.remove();
+            }, (randomDuration + randomDelay) * 1000);
+        }
+
+        // Generate elements continuously
+        setInterval(createFloatingElement, 300);
+    </script>
+</body>
+</html>
